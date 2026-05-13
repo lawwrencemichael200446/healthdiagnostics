@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HealthCare AI Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    background:rgba(15,23,42,0.7);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:17px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* HERO SECTION */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:140px 8% 50px;
+    background:
+    linear-gradient(rgba(2,6,23,0.8), rgba(2,6,23,0.9)),
+    url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-text{
+    width:55%;
+}
+
+.hero-text h1{
+    font-size:70px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-text span{
+    color:#38bdf8;
+}
+
+.hero-text p{
+    font-size:20px;
+    color:#cbd5e1;
+    margin-bottom:30px;
+    line-height:1.7;
+}
+
+.hero-btns{
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:50px;
+    border:none;
+    cursor:pointer;
+    font-size:17px;
+    transition:0.3s;
+    text-decoration:none;
+}
+
+.primary-btn{
+    background:#0284c7;
+    color:white;
+}
+
+.primary-btn:hover{
+    background:#0369a1;
+    transform:translateY(-3px);
+}
+
+.secondary-btn{
+    border:2px solid #38bdf8;
+    color:white;
+}
+
+.secondary-btn:hover{
+    background:#38bdf8;
+}
+
+/* INFO CARDS */
+
+.cards{
+    padding:80px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    background:#111827;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:25px;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    background:#1e293b;
+}
+
+.card i{
+    font-size:45px;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:25px;
+}
+
+.card p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+/* NEWS SECTION */
+
+.news-section{
+    padding:80px 8%;
+    background:#0f172a;
+}
+
+.news-section h2{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+    color:#38bdf8;
+}
+
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.news-card{
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.news-card:hover{
+    transform:translateY(-8px);
+}
+
+.news-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.news-content{
+    padding:20px;
+}
+
+.news-content h3{
+    margin-bottom:15px;
+}
+
+.news-content p{
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#020617;
+    color:#94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-text{
+        width:100%;
+    }
+
+    .hero-text h1{
+        font-size:45px;
+    }
+
+    .hero-btns{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        MediCare AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#">Home</a>
+    
+        <a href="#about">
+            About
+        </a>
+    
+        <a href="#contact">
+            Contact Us
+        </a>
+    
+        <a href="index.html">
+            Diagnostics
+        </a>
+    
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Advanced <span>AI Health</span><br>
+            Diagnostics Dashboard
+        </h1>
+
+        <p>
+            Smart healthcare platform helping patients analyze symptoms,
+            get AI medical assistance and access healthcare information
+            quickly and professionally.
+        </p>
+
+        <div class="hero-btns">
+            <a href="index.html" class="btn primary-btn">
+                Start Diagnosis
+            </a>
+
+            <a href="#" class="btn secondary-btn">
+                Learn More
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CARDS -->
+
+<section class="cards">
+
+    <div class="card">
+        <i class="fa-solid fa-user-doctor"></i>
+        <h3>Professional Doctors</h3>
+        <p>
+            Connect patients with healthcare professionals and emergency support.
+        </p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h3>AI Diagnostics</h3>
+        <p>
+            Intelligent AI system capable of symptom analysis and medical guidance.
+        </p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-hospital"></i>
+        <h3>Hospital Services</h3>
+        <p>
+            Find healthcare centers and receive urgent medical recommendations.
+        </p>
+    </div>
+
+</section>
+
+<!-- NEWS -->
+
+<section class="news-section">
+
+    <h2>Latest Health News</h2>
+
+    <div class="news-grid">
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="news-content">
+                <h3>AI Is Transforming Healthcare</h3>
+
+                <p>
+                    Artificial intelligence continues to improve diagnosis speed,
+                    patient monitoring and healthcare accessibility worldwide.
+                </p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="news-content">
+                <h3>Modern Medical Innovations</h3>
+
+                <p>
+                    Hospitals now use machine learning systems to detect diseases
+                    earlier and improve treatment recommendations.
+                </p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="news-content">
+                <h3>Health Technology Expansion</h3>
+
+                <p>
+                    Digital healthcare solutions are rapidly becoming essential
+                    for patient support and hospital management systems.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+    <section class="about-section" id="about"></section>
+
+    <!-- ABOUT US SECTION -->
+
+<section class="about-section">
+
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1200&auto=format&fit=crop">
+    </div>
+
+    <div class="about-content">
+
+        <h2>About This Project</h2>
+
+        <p>
+            This project titled <strong>“AI Health Diagnostics System”</strong>
+            was developed as part of the requirements for the course
+            <strong>ECE 502 – Software Engineering II</strong>.
+        </p>
+
+        <p>
+            The system is designed to provide an intelligent healthcare
+            platform capable of assisting patients through AI-powered
+            symptom analysis and preliminary medical recommendations.
+            The platform integrates modern web technologies, user
+            authentication systems and artificial intelligence concepts
+            to simulate a real-world healthcare diagnostic environment.
+        </p>
+
+        <p>
+            The project demonstrates the practical implementation of
+            software engineering principles including system analysis,
+            UI/UX design, frontend development, responsive web design,
+            database integration and intelligent healthcare assistance.
+        </p>
+
+        <p>
+            The aim of this project is to improve accessibility to
+            preliminary healthcare support while encouraging users to
+            seek professional medical attention whenever necessary.
+        </p>
+
+        <!-- STUDENT BOX -->
+
+        <div class="student-box">
+
+            <h3>Project Team Members</h3>
+
+            <div class="student-list">
+
+                <div class="student-card">
+                    <span class="student-name">
+                        LAWRENCE OLUWASEGUN MICHAEL
+                    </span>
+
+                    <span class="student-matric">
+                        MATRIC NO: 210211124
+                    </span>
+                </div>
+
+                <div class="student-card">
+                    <span class="student-name">
+                        EKUNDAYO EZEKIEL ABAYOMI
+                    </span>
+
+                    <span class="student-matric">
+                        MATRIC NO: 210211124
+                    </span>
+                </div>
+
+                <div class="student-card">
+                    <span class="student-name">
+                        EZE AFANUE DIVINE
+                    </span>
+
+                    <span class="student-matric">
+                        MATRIC NO: 210211123
+                    </span>
+                </div>
+
+                <div class="student-card">
+                    <span class="student-name">
+                        SEBASTINE
+                    </span>
+
+                    <span class="student-matric">
+                        MATRIC NO: 210211129
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <style>
+        /* STUDENT TEAM BOX */
+
+.student-box{
+    margin-top:40px;
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.student-box h3{
+    margin-bottom:25px;
+    color:#38bdf8;
+    font-size:28px;
+}
+
+.student-list{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.student-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    transition:0.4s;
+}
+
+.student-card:hover{
+    transform:translateX(10px);
+    background:#2563eb;
+}
+
+.student-name{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.student-matric{
+    color:#cbd5e1;
+}
+
+@media(max-width:768px){
+
+    .student-card{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+}
+    </style>
+</section>
+
+<section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <p>We would love to hear from you. Send us a message below.</p>
+  
+    <form action="https://formsubmit.co/your-email@example.com" method="POST">
+      
+      <input type="text" name="name" placeholder="Your Full Name" required>
+  
+      <input type="email" name="email" placeholder="Your Email Address" required>
+  
+      <input type="text" name="subject" placeholder="Subject">
+  
+      <textarea name="message" rows="6" placeholder="Write your message..." required></textarea>
+  
+      <button type="submit">Send Message</button>
+    </form>
+
+    <style>
+       .contact-section {
+  background: #0f172a;
+  color: #fff;
+  padding: 50px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.contact-section h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.contact-section p {
+  margin-bottom: 30px;
+  color: #cbd5e1;
+}
+
+.contact-section form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-section input,
+.contact-section textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+.contact-section button {
+  padding: 12px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.contact-section button:hover {
+  background: #16a34a;
+} 
+    </style>
+  </section>
+
+
+
+<footer>
+    © 2026 MediCare AI Diagnostics. All Rights Reserved.
+</footer>
+
+<a href="index.html">Diagnostics</a>
+
+</body>
+</html>
